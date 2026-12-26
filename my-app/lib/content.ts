@@ -158,6 +158,12 @@ export const projects: Project[] = [
 
 export const toolsHeading = "Tools I build with";
 
+// Places named under `also` below that are not projects, as the Tools spotlight shows them.
+// `crop` is which part of the picture to keep, as in CSS object-position.
+export const toolPlaces: Record<string, { label: string; images: string[]; crop?: string }> = {
+  Hack4Gov: { label: "Cybersecurity competition", images: ["/gallery/h4g3.jpg"], crop: "50% 66%" },
+};
+
 // The Tools section. A tool is shown as used in every project above whose `stack` names it;
 // add anywhere else you used it under `also`.
 export const toolGroups: { title: string; tools: { name: string; also?: string[] }[] }[] = [

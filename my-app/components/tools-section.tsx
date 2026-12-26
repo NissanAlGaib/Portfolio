@@ -28,7 +28,8 @@ import {
 import { BrushLine } from "@/components/brush-line";
 import { RiseHeading } from "@/components/motion";
 import { ToolGrid } from "@/components/tool-grid";
-import { projects, toolGroups, toolsHeading } from "@/lib/content";
+import { projects, toolGroups, toolPlaces, toolsHeading } from "@/lib/content";
+import { shots } from "@/lib/shots";
 
 // A tool with no logo here gets its first letter instead.
 const logos: Record<string, SimpleIcon> = {
@@ -77,7 +78,17 @@ export function ToolsSection() {
   // Every place a tool was used, projects first and in their own order.
   const named = projects.map((project) => project.title);
   const others = groups.flatMap((group) => group.tools.flatMap((tool) => tool.used));
-  const sources = [...new Set([...named, ...others])];
+  const places = [...new Set([...named, ...others])].map((name) => {
+    const project = projects.find((p) => p.title === name);
+    return {
+      name,
+      label: project?.label ?? toolPlaces[name]?.label ?? "",
+      images: project ? shots(project.id) : (toolPlaces[name]?.images ?? []),
+      phone: project?.screens === "phone",
+      // Screenshots keep their top; other pictures say what to keep.
+      crop: toolPlaces[name]?.crop ?? "top",
+    };
+  });
 
   return (
     <section
@@ -95,7 +106,7 @@ export function ToolsSection() {
         />
         <BrushLine className="mt-2 mb-[clamp(20px,3.5svh,36px)]" />
 
-        <ToolGrid groups={groups} sources={sources} />
+        <ToolGrid groups={groups} places={places} />
       </div>
     </section>
   );

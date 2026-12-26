@@ -1,22 +1,8 @@
-import { readdirSync } from "node:fs";
-import path from "node:path";
-
 import { BrushLine } from "@/components/brush-line";
 import { RiseHeading } from "@/components/motion";
 import { ProjectStack } from "@/components/project-stack";
 import { projects, projectsHeading } from "@/lib/content";
-
-/** The image files in public/projects/<id>, so adding a photo needs no code change. */
-function shots(id: string) {
-  try {
-    return readdirSync(path.join(process.cwd(), "public", "projects", id))
-      .filter((file) => /\.(png|jpe?g|webp|avif|gif)$/i.test(file))
-      .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
-      .map((file) => `/projects/${id}/${encodeURIComponent(file)}`);
-  } catch {
-    return []; // no folder yet
-  }
-}
+import { shots } from "@/lib/shots";
 
 export function ProjectsSection() {
   return (

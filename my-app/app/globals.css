@@ -201,3 +201,10 @@
   color: transparent;
 }
 
+
+/* The bar that times each project in the Tools spotlight. */
+@keyframes spotlight-progress {
+  from {
+    scale: 0 1;
+  }
+}
